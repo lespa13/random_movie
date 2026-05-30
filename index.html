@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Колесо фильмов</title>
+
+<style>
+
+body{
+    background:#111;
+    color:white;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    padding-top:50px;
+}
+
+#wheel{
+    width:700px;
+    max-width:90%;
+    height:150px;
+    margin:30px auto;
+    border:3px solid #444;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:32px;
+    font-weight:bold;
+    background:#1b1b1b;
+    transition:0.2s;
+}
+
+button{
+    padding:15px 35px;
+    font-size:22px;
+    cursor:pointer;
+    border:none;
+    border-radius:10px;
+}
+
+.winner{
+    color:#4cff4c;
+}
+
+footer{
+    width: 100%;
+    height: 100px;
+    background:#1b1b1b;
+    text-align: center;
+}
+@media (max-width:768px){
+
+    h1{
+        font-size:24px;
+    }
+
+    #wheel{
+        min-height:220px;
+        font-size:20px;
+    }
+
+    .winner{
+        font-size:26px;
+    }
+
+    button{
+        font-size:20px;
+        height:55px;
+    }
+}
+
+@media (max-width:480px){
+
+    body{
+        padding:15px;
+    }
+
+    h1{
+        font-size:20px;
+    }
+
+    #wheel{
+        min-height:250px;
+        font-size:18px;
+        padding:15px;
+    }
+
+    .winner{
+        font-size:22px;
+    }
+
+    button{
+        height:50px;
+        font-size:18px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<h1>Рандомный фильм</h1>
+
+<div id="wheel">
+    Нажми "Крутить"
+</div>
+
+<button id="spinBtn">
+    Крутить
+</button><br><br><br><br><br><br><br><br><br><br><br><br><br>
+    <footer><br>
+        <p>Dev. by oleksii</p>
+    </footer>
+<script>
+
+const movies = [
+"The Hangover",
+"The Hangover Part II",
+"The Hangover Part III",
+"We're the Millers",
+"Superbad",
+"21 Jump Street",
+"22 Jump Street",
+"Pineapple Express",
+"Role Models",
+"Old School",
+"Road Trip",
+"EuroTrip",
+"Beerfest",
+"Accepted",
+"Sex Drive",
+"Good Boys",
+"Blockers",
+"Neighbors",
+"Neighbors 2",
+"Game Night",
+"Horrible Bosses",
+"Horrible Bosses 2",
+"Hall Pass",
+"Ted",
+"Ted 2",
+"The Change-Up",
+"Hot Tub Time Machine",
+"Hot Tub Time Machine 2",
+"Due Date",
+"This Is the End",
+"The Interview",
+"Get Him to the Greek",
+"Forgetting Sarah Marshall",
+"Knocked Up",
+"The 40-Year-Old Virgin",
+"Zack and Miri Make a Porno",
+"Wedding Crashers",
+"DodgeBall",
+"Starsky & Hutch",
+"White Chicks",
+"Little Man",
+"Norbit",
+"You Don't Mess with the Zohan",
+"Grown Ups",
+"Grown Ups 2",
+"Just Go with It",
+"Blended",
+"That's My Boy",
+"The Ridiculous 6",
+"Mike and Dave Need Wedding Dates",
+"Dirty Grandpa",
+"The Package",
+"Good Luck Chuck",
+"Waiting...",
+"Employee of the Month",
+"Grandma's Boy",
+"Harold & Kumar Go to White Castle",
+"Harold & Kumar Escape from Guantanamo Bay",
+"A Very Harold & Kumar Christmas",
+"American Pie 2",
+"American Wedding",
+"American Reunion",
+"Van Wilder",
+"The Sitter",
+"Ride Along",
+"Ride Along 2",
+"Central Intelligence",
+"Tag",
+"The Watch",
+"CHIPS",
+"Fist Fight",
+"Vacation",
+"Masterminds",
+"The Other Guys",
+"Semi-Pro",
+"Blades of Glory",
+"Talladega Nights",
+"Step Brothers",
+"Anchorman",
+"Anchorman 2",
+"Walk Hard",
+"Get Hard",
+"Daddy's Home",
+"Daddy's Home 2",
+"Bad Moms",
+"Office Christmas Party",
+"The House",
+"Booksmart",
+"Bottoms",
+"No Hard Feelings",
+"Joy Ride",
+"Cocaine Bear",
+"Good Burger 2",
+"Ricky Stanicky",
+"Strays"
+];
+
+const wheel = document.getElementById("wheel");
+const button = document.getElementById("spinBtn");
+
+let spinning = false;
+
+button.addEventListener("click", spin);
+
+function spin(){
+
+    if(spinning) return;
+
+    spinning = true;
+    button.disabled = true;
+
+    let ticks = 0;
+
+    const interval = setInterval(() => {
+
+        const randomMovie =
+            movies[Math.floor(Math.random() * movies.length)];
+
+        wheel.innerHTML = randomMovie;
+
+        ticks++;
+
+        if(ticks >= 40){
+
+            clearInterval(interval);
+
+            const winner =
+                movies[Math.floor(Math.random() * movies.length)];
+
+            wheel.innerHTML = `
+                <div>
+                    <div>🎉 Выпал фильм:</div>
+                    <div class="winner">${winner}</div>
+                </div>
+            `;
+
+            spinning = false;
+            button.disabled = false;
+        }
+
+    }, 100);
+}
+
+</script>
+
+</body>
+</html>
